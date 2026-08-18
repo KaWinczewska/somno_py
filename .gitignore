@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Tests and tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+.venv/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Generated experiment results
+/results/
+
+# Local databases and archives
+*.zip
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Local benchmark results
+benchmarks/results/threshold_local*.json
+
+# Local Git backup
+.git-backup/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

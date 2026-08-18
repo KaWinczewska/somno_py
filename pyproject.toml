@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "somnopy-actigraphy"
+version = "0.4.0"
+description = "Actigraphy sleep and wake analysis toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Karolina Winczewska"}]
+keywords = ["actigraphy", "digital-signal-processing", "experiment-pipeline", "sleep"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "matplotlib>=3.8,<4",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.4,<2",
+    "scipy>=1.12,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/KaWinczewska/SomnoPy"
+Repository = "https://github.com/KaWinczewska/SomnoPy"
+Issues = "https://github.com/KaWinczewska/SomnoPy/issues"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2,<2",
+    "coverage[toml]>=7.6,<8",
+    "pytest>=8,<9",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+somnopy-actigraphy = "somnopy_actigraphy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+somnopy_actigraphy = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--strict-markers", "-ra"]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.coverage.run]
+branch = true
+source = ["somnopy_actigraphy"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
